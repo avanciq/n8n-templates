@@ -1,0 +1,68 @@
+{
+ "name": "AI model retirement watch (before a Model Switch Report)",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "t1",
+   "name": "Manual trigger",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "GET",
+    "url": "https://avanciq.com/data/ai-model-retirements.json",
+    "options": {
+     "timeout": 90000
+    }
+   },
+   "id": "h0",
+   "name": "Get retirement dates",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "content": "Public JSON of model retirement dates from official vendor pages (re-fetch before relying on a date). Add an IF node: retire within 90 days -> plan a switch test. The Model Switch Report itself is ordered on avanciq.com/switch-report/ (no API).",
+    "height": 200,
+    "width": 420
+   },
+   "id": "n1",
+   "name": "Sticky Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    -260
+   ]
+  }
+ ],
+ "connections": {
+  "Manual trigger": {
+   "main": [
+    [
+     {
+      "node": "Get retirement dates",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "meta": {
+  "templateCredsSetupCompleted": true
+ }
+}

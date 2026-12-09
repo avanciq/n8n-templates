@@ -1,0 +1,80 @@
+{
+ "name": "EA / bot code check (AIKIT check_bot_code)",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "t1",
+   "name": "Manual trigger",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.tradingcheckup.com/aikit/mcp",
+    "options": {
+     "timeout": 90000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/json, text/event-stream"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\n \"jsonrpc\": \"2.0\",\n \"id\": 1,\n \"method\": \"tools/call\",\n \"params\": {\n  \"name\": \"check_bot_code\",\n  \"arguments\": {\n   \"filename\": \"ea.mq5\",\n   \"code\": \"#include <Trade/Trade.mqh>\\nCTrade trade;\\nvoid OnTick(){\\n  if(iClose(_Symbol,PERIOD_M5,0)>iOpen(_Symbol,PERIOD_M5,0))\\n    trade.Buy(0.1,_Symbol);\\n}\\n\"\n  }\n }\n}"
+   },
+   "id": "h0",
+   "name": "Check bot code",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "content": "Puts the whole EA / bot file in 'code'. Rule checker (not an AI): line numbers + fix lines. 5 credits; free daily allowance without a key.",
+    "height": 200,
+    "width": 420
+   },
+   "id": "n1",
+   "name": "Sticky Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    -260
+   ]
+  }
+ ],
+ "connections": {
+  "Manual trigger": {
+   "main": [
+    [
+     {
+      "node": "Check bot code",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "meta": {
+  "templateCredsSetupCompleted": true
+ }
+}

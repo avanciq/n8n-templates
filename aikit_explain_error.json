@@ -1,0 +1,80 @@
+{
+ "name": "AIKIT - explain a trading error code",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "t1",
+   "name": "Manual trigger",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.tradingcheckup.com/aikit/mcp",
+    "options": {
+     "timeout": 90000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/json, text/event-stream"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\n \"jsonrpc\": \"2.0\",\n \"id\": 1,\n \"method\": \"tools/call\",\n \"params\": {\n  \"name\": \"explain_trading_error\",\n  \"arguments\": {\n   \"venue\": \"bybit\",\n   \"code\": \"110007\",\n   \"message\": \"ab not enough for new order\"\n  }\n }\n}"
+   },
+   "id": "h0",
+   "name": "Explain error (AIKIT)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "content": "Paste a rejected-order code from your bot log into the JSON body. No key needed for the free daily allowance (MCP over HTTP, JSON-RPC). Add header Authorization: Bearer akt_... for more.",
+    "height": 200,
+    "width": 420
+   },
+   "id": "n1",
+   "name": "Sticky Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    -260
+   ]
+  }
+ ],
+ "connections": {
+  "Manual trigger": {
+   "main": [
+    [
+     {
+      "node": "Explain error (AIKIT)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "meta": {
+  "templateCredsSetupCompleted": true
+ }
+}

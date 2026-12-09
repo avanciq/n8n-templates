@@ -1,0 +1,71 @@
+{
+ "name": "AIKIT - check an MT5 order before sending",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "t1",
+   "name": "Manual trigger",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.tradingcheckup.com/v1/aikit/order-check",
+    "options": {
+     "timeout": 90000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\n \"venue\": \"mt5\",\n \"symbol\": \"GBPUSD\",\n \"side\": \"buy\",\n \"type\": \"market\",\n \"volume\": 0.125,\n \"sl\": 1.265,\n \"tp\": 1.279,\n \"spec\": {\n  \"volume_min\": 0.01,\n  \"volume_max\": 50,\n  \"volume_step\": 0.01,\n  \"digits\": 5,\n  \"point\": 1e-05,\n  \"trade_stops_level\": 10\n }\n}"
+   },
+   "id": "h0",
+   "name": "Check order (AIKIT REST)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "content": "Send the symbol spec your MT5 terminal shows. Field names: volume_min, volume_max, volume_step, digits, point, trade_stops_level. Returns pass/fail per rule + nearest valid size. Never places orders.",
+    "height": 200,
+    "width": 420
+   },
+   "id": "n1",
+   "name": "Sticky Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    -260
+   ]
+  }
+ ],
+ "connections": {
+  "Manual trigger": {
+   "main": [
+    [
+     {
+      "node": "Check order (AIKIT REST)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "meta": {
+  "templateCredsSetupCompleted": true
+ }
+}
